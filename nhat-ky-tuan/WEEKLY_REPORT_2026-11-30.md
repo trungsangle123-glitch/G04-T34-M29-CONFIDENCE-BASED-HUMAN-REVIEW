@@ -115,3 +115,10 @@ Nhóm thống nhất giữ nguyên tên nhóm hiện tại và chia đều 8 thu
 - [ ] **Chiều 01/12 (Họp offline):** 5 thành viên báo cáo thuật toán (5 phút/người), chốt tổ hợp thuật toán chính thức & phân vai triển khai `M1–M5`.
 - [ ] **02/12 – 04/12:** Dựng GitHub repository (khung `core/`, `backend/`, `apps/`, `benchmark/`), chốt schema JSON + `sample_id` và tải tập mẫu 300–500 ảnh BDD100K `val`.
 - [ ] **05/12 – 07/12:** Chạy inference detector cố định ra file predictions chuẩn; dựng API FastAPI và giao diện Web lọc ảnh MVP v1 chạy thử được trên tập mẫu.
+
+## 7. Nhật ký công việc ngày 01/12/2026
+
+- [ ] **Tìm kiếm hệ thống/repository có đề tài tương tự:** khảo sát các repo liên quan đến AI-assisted annotation, confidence-based review và object detection; ghi nhận skeleton/kiến trúc thư mục, người/nhóm đã thực hiện, các module chính và workflow xử lý.
+- [ ] **Viết guideline xác định lớp:** thống nhất cách xác định class, quy tắc ánh xạ nhãn và các trường hợp cần xử lý khi đối chiếu detector với BDD100K.
+- [ ] **Chốt phạm vi biểu diễn:** chỉ sử dụng **bounding box (only bbox)** trong phiên bản hiện tại; chưa mở rộng sang polygon, segmentation hoặc keypoint.
+- [ ] **Nghiên cứu thuật toán tự thân:** tìm hiểu nguyên lý, đầu vào/đầu ra, ưu nhược điểm và khả năng áp dụng của các thuật toán/tín hiệu rủi ro cho bài toán lọc hàng đợi review.
