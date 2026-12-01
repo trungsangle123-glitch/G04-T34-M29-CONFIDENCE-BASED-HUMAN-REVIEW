@@ -56,9 +56,10 @@ Reviewer sửa nhãn trên CVAT ──► Xuất kết quả đối chiếu Grou
 
 ---
 
-## 5. Thành viên & Nhật ký tuần
+## 5. Thành viên, Hướng dẫn & Nhật ký tuần
 
-Nhóm gồm **5 thành viên**: **Tiến, Trân, Trinh, Đăng, Sang**.
+Nhóm gồm **5 thành viên**: **Tiến (`120`), Trân (`077`), Trinh (`164`), Sang (`125`), Đăng (`129`)**.
 
-Theo dõi tiến độ chi tiết hàng tuần tại thư mục [`nhat-ky-tuan/`](./nhat-ky-tuan/):
-- [Tuần 1 — Ngày 30/11/2026: Khởi động, xác định mục tiêu, đề xuất MVP Web lọc & phân công tìm hiểu thuật toán](./nhat-ky-tuan/WEEKLY_REPORT_2026-11-30.md)
+- **Tài liệu hướng dẫn Server, 100K ảnh & CVAT:** [docs/HUONG_DAN_SERVER_CVAT.md](./docs/HUONG_DAN_SERVER_CVAT.md)
+- **Nhật ký tiến độ hàng tuần (`nhat-ky-tuan/`):**
+  - [Tuần 1 — Ngày 30/11/2026: Khởi động, xác định mục tiêu, đề xuất MVP Web lọc & phân công tìm hiểu thuật toán](./nhat-ky-tuan/WEEKLY_REPORT_2026-11-30.md)
