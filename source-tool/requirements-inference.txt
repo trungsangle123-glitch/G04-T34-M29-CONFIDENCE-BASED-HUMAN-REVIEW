@@ -1,0 +1,2 @@
+# Install into a Python environment that matches the local CPU/GPU setup.
+ultralytics>=8.3
