@@ -1,7 +1,7 @@
 # G04-T34 — M29: Confidence-Based Human Review
 
-> **Chủ đề:** AI-assisted Annotation (Object Detection)  
-> **Bộ dữ liệu kiểm chứng:** BDD100K  
+> **Chủ đề:** AI-assisted Annotation (Object Detection)
+> **Bộ dữ liệu kiểm chứng:** BDD100K
 > **Nhóm thực hiện:** G04-T34 (5 thành viên: Tiến, Trân, Trinh, Đăng, Sang)
 
 ---
@@ -63,3 +63,11 @@ Nhóm gồm **5 thành viên**: **Tiến (`120`), Trân (`077`), Trinh (`164`), 
 - **Tài liệu hướng dẫn Server, 100K ảnh & CVAT:** [docs/HUONG_DAN_SERVER_CVAT.md](./docs/HUONG_DAN_SERVER_CVAT.md)
 - **Nhật ký tiến độ hàng tuần (`nhat-ky-tuan/`):**
   - [Tuần 1 — Ngày 30/11/2026: Khởi động, xác định mục tiêu, đề xuất MVP Web lọc & phân công tìm hiểu thuật toán](./nhat-ky-tuan/WEEKLY_REPORT_2026-11-30.md)
+
+## 6. Mã nguồn Confidence-Based Human Review
+
+- [Hướng dẫn chạy pipeline, cấu hình và giới hạn schema](./m29-algorithm/README.md)
+- [Mô tả thuật toán và quy tắc matching](./m29-algorithm/algorithm.md)
+- [Báo cáo nghiên cứu cá nhân: Raw Confidence và Temperature Scaling (bản thảo thảo luận)](./REPORT_CONFIDENCE_TEMPERATURE_SCALING.md)
+- [Đề xuất guideline gán nhãn 10 class và tình huống khó (bản nháp)](./GUIDELINE_LABELING_PROPOSAL.md)
+- Unit tests (from repository root): `PYTHONPATH=m29-algorithm/src python -m unittest discover -s m29-algorithm/tests -v`

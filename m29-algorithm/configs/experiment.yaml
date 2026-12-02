@@ -1,0 +1,48 @@
+{
+  "project": {
+    "seed": 29,
+    "name": "m29-confidence-review"
+  },
+  "paths": {
+    "data_root": "/home/pc/data/bdd100k",
+    "model": "/home/pc/models/yolo26/yolo26s.pt",
+    "output_root": "/home/pc/tien_120/m29-algorithm/outputs"
+  },
+  "split": {
+    "calibration_images": 400,
+    "validation_images": 100,
+    "test_images": 600,
+    "test_cases_dir": "cvat_cases"
+  },
+  "matching": {
+    "correct_iou": 0.70,
+    "localization_iou": 0.10
+  },
+  "detector": {
+    "imgsz": 1280,
+    "candidate_confidence": 0.001,
+    "prelabel_confidence": 0.25,
+    "nms_iou": 0.70,
+    "max_detections": 3000,
+    "batch_size": 16,
+    "class_filter": [
+      "person", "bicycle", "car", "motorcycle", "bus",
+      "train", "truck", "traffic light", "stop sign"
+    ]
+  },
+  "review": {
+    "target_error_recall": 0.90,
+    "primary_workload_reduction": 0.60,
+    "qa_audit_fraction": 0.05,
+    "primary_review_budget": 0.40,
+    "budgets": [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.80, 1.00],
+    "random_seeds": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+  },
+  "calibration": {
+    "classwise_min_positive": 20,
+    "classwise_min_negative": 20,
+    "conditionwise_min_positive": 50,
+    "conditionwise_min_negative": 50,
+    "ece_bins": [10, 15]
+  }
+}
