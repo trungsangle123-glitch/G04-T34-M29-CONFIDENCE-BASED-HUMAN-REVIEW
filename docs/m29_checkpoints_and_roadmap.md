@@ -18,46 +18,46 @@ flowchart LR
 
 ---
 
-## Checkpoint 1 (Ngày 1–3): Data, Inference & SQLite DB Ready
+## Checkpoint 1 (Ngày 1–3): Data, Inference & SQLite DB Ready — **~60%**
 
 **Mục tiêu:** Có sẵn dữ liệu BDD100K sạch, kết quả predict kèm tín hiệu Flip-TTA và database truy vấn nhanh.
 
 ### Các bước cần làm
-- [ ] **Bước 1.1:** Tải tập `BDD100K val` (10.000 ảnh + file JSON Ground Truth `det_val.json`).
-- [ ] **Bước 1.2:** Viết script lấy mẫu phân tầng (**2.000–3.000 ảnh**) đảm bảo phủ đủ các lát cắt ODD (`daytime/night/dawn`, `clear/rainy/foggy/snowy`, `city street/highway/residential`).
-- [ ] **Bước 1.3:** Tạo ảnh thumbnail (480p WebP/JPEG) phục vụ tải nhanh danh sách Queue.
-- [ ] **Bước 1.4:** Chạy batch inference bằng **YOLOv8m** (pretrained hoặc fine-tuned nhẹ trên BDD100K) cho **2 lượt**: ảnh gốc + ảnh lật ngang (*Flip-TTA*), lưu cả shadow boxes (`conf ≥ 0.05`).
-- [ ] **Bước 1.5:** Đối chiếu Prediction với Ground Truth (ngưỡng `IoU = 0.5`) để gán cờ `has_gt_error` và phân loại lỗi (`FP`, `FN`, `Misclassification`, `Poor Localization`).
-- [ ] **Bước 1.6:** Nạp toàn bộ dữ liệu vào SQLite (`frames`, `predictions`) và đánh index theo ODD & confidence.
+- [x] **Bước 1.1:** Tải tập `BDD100K val` (10.000 ảnh + file JSON Ground Truth `det_val.json`). *(Đã có trên máy thực nghiệm & server CVAT)*
+- [x] **Bước 1.2:** Viết script lấy mẫu phân tầng (**1.100–3.000 ảnh**) đảm bảo phủ đủ các lát cắt ODD (`daytime/night/dawn`, `clear/rainy/foggy/snowy`, `city street/highway/residential`). *(Đã chia `400 Calib / 100 Val / 600 Test` không leakage theo video group ở nhánh `tien_120`)*
+- [ ] **Bước 1.3:** Tạo ảnh thumbnail (480p WebP/JPEG) phục vụ tải nhanh danh sách Queue. *(0% — Chưa triển khai)*
+- [ ] **Bước 1.4:** Chạy batch inference bằng **YOLOv8m / YOLO26s** cho **2 lượt**: ảnh gốc + ảnh lật ngang (*Flip-TTA*), lưu cả shadow boxes (`conf ≥ 0.05`). *(~50% — Đã chạy `YOLO26s` trên ảnh gốc lưu candidates `conf ≥ 0.001`; **chưa chạy Flip-TTA**)*
+- [x] **Bước 1.5:** Đối chiếu Prediction với Ground Truth (ngưỡng `IoU = 0.5 / 0.7`) để gán cờ `has_gt_error` và phân loại lỗi (`FP`, `FN`, `Misclassification`, `Poor Localization`). *(Đã cài đặt & chạy ở `IoU = 0.70` trong `m29_algorithm`; chờ chốt `IoU = 0.5` vs `0.7`)*
+- [ ] **Bước 1.6:** Nạp toàn bộ dữ liệu vào SQLite (`frames`, `predictions`) và đánh index theo ODD & confidence. *(0% — Chưa triển khai)*
 
 ### Tiêu chí nghiệm thu (Exit Criteria)
-- Database SQLite truy vấn lọc theo ODD + confidence dưới **50ms**.
-- Có bảng thống kê phân bố lỗi ban đầu theo ODD (chứng minh được tỷ lệ lỗi ban đêm / trời mưa cao hơn ban ngày).
+- Database SQLite truy vấn lọc theo ODD + confidence dưới **50ms**. *(Chưa đạt — chưa có SQLite)*
+- Có bảng thống kê phân bố lỗi ban đầu theo ODD (chứng minh được tỷ lệ lỗi ban đêm / trời mưa cao hơn ban ngày). *(Đã có dữ liệu phân tích ở nhánh `tien_120`)*
 
 ---
 
-## Checkpoint 2 (Ngày 4–7): Policy Engine & Benchmark Proof (Baseline → Pilot)
+## Checkpoint 2 (Ngày 4–7): Policy Engine & Benchmark Proof (Baseline → Pilot) — **~40%**
 
 **Mục tiêu:** Chứng minh được thuật toán thực sự giúp **giảm workload** mà vẫn giữ **Error Recall cao** trước khi làm UI.
 
 ### Các bước cần làm
-- [ ] **Bước 2.1:** Tách 20% tập mẫu làm `calib_set` để chạy **Temperature Scaling** hiệu chỉnh raw confidence.
-- [ ] **Bước 2.2:** Cài đặt 4 bộ tính điểm bất thường cho từng frame:
-  1. *Confidence Band Uncertainty* (vùng xám theo từng class)
-  2. *Multi-class Overlap* (2 box khác class đè nhau `IoU > 0.65`)
-  3. *Scene Density Anomaly* (`num_preds == 0` ở `city street`)
-  4. *Flip-TTA Disagreement & Box Jitter* (bắt False Negative & lệch khung)
-- [ ] **Bước 2.3:** Xây dựng **ODD-Aware & Safety-Aware Review Policy** (chia 6 lớp *Safety-Critical* vs 4 lớp *Standard*; nhân trọng số ODD cho `night`, `rainy`, `foggy`, `snowy`).
-- [ ] **Bước 2.4:** Chạy **Benchmark Script** so sánh 4 cấu hình trên 80% dữ liệu còn lại:
+- [x] **Bước 2.1:** Tách 20% tập mẫu làm `calib_set` để chạy **Temperature Scaling** hiệu chỉnh raw confidence. *(Đã fit & benchmark trên 400 ảnh Calibration ở nhánh `tien_120`)*
+- [ ] **Bước 2.2:** Cài đặt 4 bộ tính điểm bất thường cho từng frame: *(~35%)*
+  1. *Confidence Band Uncertainty* (vùng xám theo từng class) — **Đã có (`m29_algorithm` & `triage.py`)**
+  2. *Multi-class Overlap* (2 box khác class đè nhau `IoU > 0.65`) — **Đã có prototype (`triage.py`)**
+  3. *Scene Density Anomaly* (`num_preds == 0` ở `city street`) — **Chưa (mới gắn cờ `NO_DETECTIONS_FN_NOT_ASSESSED`)**
+  4. *Flip-TTA Disagreement & Box Jitter* (bắt False Negative & lệch khung) — **Chưa triển khai**
+- [ ] **Bước 2.3:** Xây dựng **ODD-Aware & Safety-Aware Review Policy** (chia 6 lớp *Safety-Critical* vs 4 lớp *Standard*; nhân trọng số ODD cho `night`, `rainy`, `foggy`, `snowy`). *(~40% — Mới có Condition-wise TS & ODD tie-breaker, chưa có trọng số Safety-Critical)*
+- [ ] **Bước 2.4:** Chạy **Benchmark Script** so sánh 4 cấu hình trên tập Test: *(~60% — Đã chạy `Random Sampling` và `Pilot v1 / TS` trên 600 ảnh Test; chưa có `Pilot v2 Full Policy`)*
   - *Baseline 0:* Full Review (100% workload, 100% recall)
   - *Baseline 1:* Random Sampling (cùng mức workload với Pilot)
   - *Pilot v1:* Raw Confidence Only
   - *Pilot v2:* Full Policy (Calibrated + Anomaly + ODD-Aware)
-- [ ] **Bước 2.5:** Chốt 3 bộ ngưỡng Preset để đưa lên UI: `Cost-Saver`, `Balanced`, `High-Safety`.
+- [ ] **Bước 2.5:** Chốt 3 bộ ngưỡng Preset để đưa lên UI: `Cost-Saver`, `Balanced`, `High-Safety`. *(0% — Chưa chốt)*
 
 ### Tiêu chí nghiệm thu (Exit Criteria)
-- Xuất được biểu đồ đường cong **Error Recall vs. Workload Reduction**.
-- Ở preset `Balanced`, Pilot v2 vượt rõ rệt Random Sampling & Pilot v1 (mục tiêu: **Workload Reduction ≥ 60%**, **Error Recall ≥ 85%**).
+- Xuất được biểu đồ đường cong **Error Recall vs. Workload Reduction**. *(Đã xuất cho `Raw / TS / Random`)*
+- Ở preset `Balanced`, Pilot v2 vượt rõ rệt Random Sampling & Pilot v1 (mục tiêu: **Workload Reduction ≥ 60%**, **Error Recall ≥ 85%**). *(Chưa đạt — hiện TS mới đạt ~10–13% workload reduction tại Recall ≥ 90% do >70% lỗi là FN)*
 
 ---
 
