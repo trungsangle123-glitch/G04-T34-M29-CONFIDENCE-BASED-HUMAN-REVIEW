@@ -2,19 +2,20 @@
 
 > **Dự án:** M29 — Confidence-Based Human Review (*AI-assisted Annotation trên BDD100K*)  
 > **Nhóm:** G04-T34 (`Tiến, Trân, Trinh, Đăng, Sang`)  
-> **Tham chiếu:** `m29_deliverables_checklist.md` & Repo `G04-T34-M29-CONFIDENCE-BASED-HUMAN-REVIEW`
+> **Tham chiếu:** `docs/M29_MASTER_ROADMAP_AND_CHECKLIST.md` & Repo `G04-T34-M29-CONFIDENCE-BASED-HUMAN-REVIEW`  
+> **Tiến độ tổng thể:** **~40%**
 
 ---
 
-## 1. Tóm tắt tiến độ theo Master Checklist
+## 1. Tóm tắt tiến độ theo Master Roadmap & Checklist
 
-| Hạng mục (Checklist M29) | Mức độ hoàn thành | Tình trạng chi tiết |
+| Giai đoạn / Hạng mục | Mức độ hoàn thành | Tình trạng chi tiết |
 | :--- | :---: | :--- |
-| **Phần 0: Nghiên cứu & Chốt MVP** | ~85% | Đã chốt bài toán, KPI (`Error Recall ≥ 90%`, `Workload Reduction ≥ 50–60%`), phạm vi 2D BBox, khảo sát xong các hệ thống & bài báo liên quan, có bản nháp Guideline gán nhãn 10 lớp BDD100K. **Còn thiếu:** Khóa User Journey, Tech Stack MVP, Scope Guardrails và bảng chuẩn hóa Metric. |
-| **Phần 1: Dữ liệu & Pipeline AI** | ~60% | Đã chia 1.100 ảnh BDD100K `val` (400 Calib / 100 Val / 600 Test không leakage), chạy inference `YOLO26s` (`imgsz=1280`) và viết code matching GT (`IoU=0.70`). **Còn thiếu:** Chốt Protocol chấm lỗi, Flip-TTA, thumbnail 480p, SQLite DB và merge repo. |
-| **Phần 2: Policy & Queue Engine** | ~45% | Đã có benchmark Temperature Scaling (`m29_algorithm`) và prototype Sanity Rules + ODD tie-breaker (`source-tool`). **Đang ở bước:** Tổng hợp vấn đề & chốt khung tổ hợp 8 thuật toán trước khi triển khai module. |
-| **Phần 3: Giao diện Demo (Web 3 Tab / CVAT)** | 0% | Đã có server CVAT cho 600 ảnh test, nhưng chưa chốt kiến trúc UI cuối cùng và chưa code FastAPI / Web 3 Tab. |
-| **Phần 4: Benchmark, QA & Đóng gói** | 0% | Chưa có Ablation Study cho `Full Policy`, QA test, script chạy 1 lệnh, Golden Demo Cases và video backup. |
+| **Gate 0 (Phần 0): Nghiên cứu & Chốt MVP** | ~85% | Đã chốt bài toán, KPI (`Error Recall ≥ 90%`, `Workload Reduction ≥ 50–60%`), phạm vi 2D BBox, khảo sát xong các hệ thống & bài báo liên quan, có bản nháp Guideline gán nhãn 10 lớp BDD100K. **Còn thiếu:** Khóa User Journey, Tech Stack MVP, Scope Guardrails và bảng chuẩn hóa Metric. |
+| **CP 1 (Phần 1): Dữ liệu & Pipeline AI** | ~60% | Đã chia 1.100 ảnh BDD100K `val` (400 Calib / 100 Val / 600 Test không leakage), chạy inference `YOLO26s` (`imgsz=1280`) và viết code matching GT (`IoU=0.70`). **Còn thiếu:** Chốt Protocol chấm lỗi, Flip-TTA, thumbnail 480p, SQLite DB và merge repo. |
+| **CP 2 (Phần 2): Policy & Queue Engine** | ~45% | Đã có benchmark Temperature Scaling (`m29_algorithm`) và prototype Sanity Rules + ODD tie-breaker (`source-tool`). **Đang ở bước:** Tổng hợp vấn đề & chốt khung tổ hợp 8 thuật toán trước khi triển khai module. |
+| **CP 3–4 (Phần 3): Giao diện Demo (Web 3 Tab / CVAT)** | 0% | Đã có server CVAT cho 600 ảnh test, nhưng chưa chốt kiến trúc UI cuối cùng và chưa code FastAPI / Web 3 Tab. |
+| **CP 5 (Phần 4): Benchmark, QA & Đóng gói** | ~15% | Đã có benchmark cho Baseline/Temperature Scaling và unit tests (`m29_algorithm`, `triage.py`). **Còn thiếu:** Ablation Study `Full Policy`, kiểm chứng Safety-Critical, QA integration test, script chạy 1 lệnh, Golden Demo Cases và video backup. |
 
 ---
 
